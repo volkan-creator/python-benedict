@@ -26,6 +26,8 @@ class CSVSerializer(AbstractSerializer[str, list[dict[str, Any]]]):
             # TODO: add tests coverage
             kwargs.setdefault("quoting", csv.QUOTE_ALL)
         columns = kwargs.pop("columns", None)
+        if columns is not None:
+            columns = list(columns)
         columns_row = kwargs.pop("columns_row", True)
         # let csv handle line endings and preserve newlines in quoted fields
         f = StringIO(s, newline="")
@@ -53,6 +55,8 @@ class CSVSerializer(AbstractSerializer[str, list[dict[str, Any]]]):
             kwargs.setdefault("quoting", csv.QUOTE_ALL)
         kwargs.setdefault("lineterminator", "\n")
         columns = kwargs.pop("columns", None)
+        if columns is not None:
+            columns = list(columns)
         columns_row = kwargs.pop("columns_row", True)
         headers = columns
         if not columns and len(ls) and type_util.is_dict(ls[0]):
